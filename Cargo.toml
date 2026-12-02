@@ -7,5 +7,5 @@ edition = "2021"
 
 [dependencies]
 num = "0.4.3"
-tabled = "0.21.0"
-thiserror = "2.0.18"
+tabled = "0.22.0"
+thiserror = "2.0.21"
