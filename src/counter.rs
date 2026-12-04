@@ -1,16 +1,17 @@
-use std::collections::HashMap;
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap};
 use std::hash::Hash;
 
 #[derive(Debug)]
-pub struct Counter<K>(pub HashMap<K, usize>);
+pub struct Counter<T>(pub HashMap<T, usize>);
 
-impl<K> FromIterator<K> for Counter<K>
+impl<T> FromIterator<T> for Counter<T>
 where
-    K: PartialEq + Eq + Hash,
+    T: PartialEq + Eq + Hash,
 {
-    fn from_iter<T>(iter: T) -> Self
+    fn from_iter<I>(iter: I) -> Self
     where
-        T: IntoIterator<Item = K>,
+        I: IntoIterator<Item = T>,
     {
         let mut counter = HashMap::new();
         for k in iter {
@@ -20,11 +21,11 @@ where
     }
 }
 
-impl<K> From<&[K]> for Counter<K>
+impl<T> From<&[T]> for Counter<T>
 where
-    K: PartialEq + Eq + Hash + Clone,
+    T: PartialEq + Eq + Hash + Clone,
 {
-    fn from(slice: &[K]) -> Self {
+    fn from(slice: &[T]) -> Self {
         slice.iter().cloned().collect::<Self>()
     }
 }
