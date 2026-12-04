@@ -394,22 +394,6 @@ where
     }
 }
 
-impl<T> Index<(usize, usize)> for Grid<T> {
-    type Output = T;
-
-    fn index(&self, index: (usize, usize)) -> &Self::Output {
-        let (i, j) = index;
-        &self.g[i * self.width + j]
-    }
-}
-
-impl<T> IndexMut<(usize, usize)> for Grid<T> {
-    fn index_mut(&mut self, index: (usize, usize)) -> &mut Self::Output {
-        let (i, j) = index;
-        &mut self.g[i * self.width + j]
-    }
-}
-
 /// A zero-based `(row, column)` position in a [`Grid`].
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Pos(
@@ -438,18 +422,30 @@ impl Pos {
     }
 }
 
-impl<T> Index<Pos> for Grid<T> {
+impl From<(usize, usize)> for Pos {
+    fn from((i, j): (usize, usize)) -> Self {
+        Self(i, j)
+    }
+}
+
+impl<T, P> Index<P> for Grid<T>
+where
+    P: Into<Pos>,
+{
     type Output = T;
 
-    fn index(&self, index: Pos) -> &Self::Output {
-        let Pos(i, j) = index;
+    fn index(&self, index: P) -> &Self::Output {
+        let Pos(i, j) = index.into();
         &self.g[i * self.width + j]
     }
 }
 
-impl<T> IndexMut<Pos> for Grid<T> {
-    fn index_mut(&mut self, index: Pos) -> &mut Self::Output {
-        let Pos(i, j) = index;
+impl<T, P> IndexMut<P> for Grid<T>
+where
+    P: Into<Pos>,
+{
+    fn index_mut(&mut self, index: P) -> &mut Self::Output {
+        let Pos(i, j) = index.into();
         &mut self.g[i * self.width + j]
     }
 }
