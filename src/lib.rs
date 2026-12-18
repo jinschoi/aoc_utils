@@ -6,6 +6,7 @@ pub mod toposort;
 pub mod disjointset;
 pub mod segmenttree;
 pub mod simplex;
+pub mod linalg;
 
 use std::fs::File;
 use std::io::{self, BufRead};
