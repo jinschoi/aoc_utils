@@ -31,7 +31,8 @@ where
         let mut q = self
             .nodes
             .iter()
-            .filter_map(|(val, node)| if node.in_count == 0 { Some(val.clone()) } else { None })
+            .filter(|(_, node)| node.in_count == 0)
+            .map(|(val, _)| val.clone())
             .collect::<VecDeque<_>>();
         let mut res = vec![];
         while let Some(val) = q.pop_front() {
